@@ -1,50 +1,34 @@
 # WasteLess — Cafeteria Food Waste Intelligence (Option 5)
-**Shared 2-Person Execution Plan & Agent Coordination Contract**
+**Shared 2-Person Parallel Execution Plan & Agent Coordination Contract**
 
 - **Date:** 31 December 2026
 - **Target Submission:** Night of 2 January 2027 (3 January 2027 kept as buffer)
 - **Course:** Introduction to Data Science — Semester Project (Dr. Muhammad Nadeem Majeed)
 - **Dataset:** Kaggle [Messy Food Waste Prediction Dataset](https://www.kaggle.com/competitions/messy-food-waste-prediction-dataset)
-- **GitHub Setup:** Single shared repository (Owner: **Partner A / Zaeem**, Collaborator: **Partner B**) — 2-person group submission approved by instructor.
+- **GitHub Repo:** https://github.com/Zaeemali84/wasteless-food-waste-intelligence (Owner: **Partner A / Zaeem**, Collaborator: **Partner B**)
 
-> **For both coding agents:** Read this file completely before starting work. **Only edit files assigned to your track** (or coordinate via PR if a shared file needs changing). Follow the interface contracts in Section 4 exactly so Track A and Track B integrate cleanly without merge conflicts.
-
----
-
-## 1. 50 / 50 Ownership Split
-
-### Track A — Partner A (Muhammad Zaeem Shahzad): Data, EDA, ML, RAG Knowledge & Report
-Owns the **data science, modeling, knowledge index, and project report**.
-
-| Branch Name | Files Owned | Deliverables |
-|---|---|---|
-| `chore/project-setup` | `.gitignore`, `.env.example`, `PLAN.md`, `data/raw/` (gitignored), directory skeleton | Initialized repo, shared contract, env template |
-| `feature/data-cleaning` | `notebooks/01_data_cleaning.ipynb`, `backend/scripts/clean_data.py`, `docs/cleaning_log.md`, `docs/data_dictionary.md`, `data/processed/cleaned_food_waste.csv` | Schema inspection, types, missing values, duplicates, impossible values, outliers, `date` vs `day_of_week` check, before/after row counts |
-| `feature/eda-analysis` | `notebooks/02_eda_and_insights.ipynb`, `docs/eda_charts/*.png` | 10+ Matplotlib/Seaborn visualizations with plain-language findings, facts separated from hypotheses |
-| `feature/ml-pipeline` | `backend/scripts/train_model.py`, `backend/artifacts/linear_regression_pipeline.joblib`, `backend/artifacts/metrics.json`, `backend/artifacts/model_metadata.json` | Leakage audit (`waste_category`, `past_waste_kg`, `meals_served`), chronological split of `train.csv`, Scikit-learn `Pipeline`, naive baseline comparison, MAE/RMSE/R², negative-prediction handling, actual-vs-predicted & residual error analysis |
-| `feature/rag-knowledge` | `knowledge_base/*.md`, `backend/scripts/build_faiss.py`, `backend/artifacts/faiss_index/` | Credible food-storage, food-safety, portion-planning & waste-reduction docs + data dictionary; LangChain chunking + Gemini embeddings (`gemini-embedding-2`) + prebuilt FAISS index |
-| `docs/project-report` | `docs/project_report.md`, `backend/tests/test_pipeline.py` | Concise project report + pytest tests for data cleaning, ML artifact, and FAISS index retrieval |
-
-### Track B — Partner B (Collaborator): FastAPI Backend, React Dashboard, Docker & Render Deploy
-Owns the **web application, REST API, RAG service endpoint, containerization, and deployment**.
-
-| Branch Name | Files Owned | Deliverables |
-|---|---|---|
-| `feature/backend-api` | `backend/requirements.txt` (pinned), `backend/app/main.py`, `backend/app/config.py`, `backend/app/routers/{health,summary,data,eda,predict,report}.py`, `backend/app/services/{analytics,ml_service,report_service}.py` | FastAPI app with CORS, KPI summary, filtered/searchable/sortable/paginated data, EDA chart payloads, prediction endpoint (clipped `>= 0` + raw warning), downloadable waste-reduction report (CSV/Markdown) |
-| `feature/rag-api` | `backend/app/routers/rag.py`, `backend/app/services/rag_service.py` | LangChain + prebuilt FAISS retrieval + Gemini LLM (`gemini-3.5-flash-lite` or verified free-tier model); cites sources; says when evidence is insufficient; disclaimer (*not food-safety certification*); routes **exact dataset numbers** to `analytics.py`, never LLM guesses |
-| `feature/frontend-core` | `frontend/package.json`, `frontend/vite.config.js`, `frontend/index.html`, `frontend/src/api/client.js`, `frontend/src/components/*`, `frontend/src/pages/{Overview,ExploreData,EdaInsights}.jsx` | React + Recharts shell, navigation, KPI cards, live filters (date, category, day, special event), daily/weekly trends, category comparisons, searchable/sortable table |
-| `feature/frontend-ai-ml` | `frontend/src/pages/{Predictions,AiAssistant,AboutMethodology}.jsx` | Prediction form (only model inputs!), AI Assistant chat with source citations, About & Methodology page, clear **Measured / Estimated / Recommendation** badges |
-| `chore/docker-and-deploy` | `backend/Dockerfile`, `docker-compose.yml`, `backend/tests/test_api.py`, `README.md`, `docs/screenshots/*.png` | Docker packaging, pytest API tests, Render Web Service (FastAPI) + Static Site (React) live deploy, screenshots, complete README with setup, API docs, results & live links |
-
-### Shared Final Items (Both Students)
-- Cross-review each other's Pull Requests before merging into `main` (at least 1 review comment/approval).
-- Verify no secrets (`.env`, API keys) are ever committed.
-- **Individual** LinkedIn post announcing the project (with problem, solution, tech, key results, GitHub URL, and live Render URL).
-- **Individual** short final presentation demonstrating the full solution.
+> **For both coding agents:** Read this file completely before starting work. **Both partners work side-by-side in every phase** — neither waits on the other for half the project, and both gain hands-on experience across Data Science, ML/RAG, FastAPI, React, and Delivery. **Only edit files assigned to your branch** and follow the interface contracts in Section 4 so merges stay conflict-free.
 
 ---
 
-## 2. Dataset Placement Instructions (Before Day 1 Cleaning Starts)
+## 1. Side-by-Side 50 / 50 Split (Parallel in Every Phase)
+
+| Phase & Window | Partner A (Zaeem) — Branch & Ownership | Partner B (Collaborator) — Branch & Ownership |
+|---|---|---|
+| **Phase 1: Data & Knowledge**<br>*(Day 1 Morning — 31 Dec)* | **`feature/data-cleaning`**<br>• `notebooks/01_data_cleaning.ipynb`<br>• `backend/scripts/clean_data.py`<br>• `docs/cleaning_log.md`<br>• `docs/data_dictionary.md`<br>• `data/processed/cleaned_food_waste.csv`<br>*Inspect schema, missing values, duplicates, impossible values, outliers, `date` vs `day_of_week`, before/after counts.* | **`feature/rag-knowledge`**<br>• `backend/requirements.txt` *(pinned shared deps)*<br>• `knowledge_base/*.md`<br>• `backend/scripts/build_faiss.py`<br>• `backend/artifacts/faiss_index/`<br>*Curate credible food-safety, storage, portion-planning & waste-reduction docs; chunk + Gemini embeddings + build FAISS index locally. Runs 100% in parallel with cleaning! (Add `data_dictionary.md` once PR 1 merges.)* |
+| **Phase 2: EDA & ML**<br>*(Day 1 Afternoon — 31 Dec)* | **`feature/ml-pipeline`**<br>• `backend/scripts/train_model.py`<br>• `backend/artifacts/linear_regression_pipeline.joblib`<br>• `backend/artifacts/metrics.json`<br>• `backend/artifacts/model_metadata.json`<br>*Leakage audit (`waste_category`, `past_waste_kg`, `meals_served`), chronological split of `train.csv`, Scikit-learn `Pipeline`, naive baseline, MAE/RMSE/R², negative-prediction handling, error analysis.* | **`feature/eda-analysis`**<br>• `notebooks/02_eda_and_insights.ipynb`<br>• `docs/eda_charts/*.png`<br>*10+ Matplotlib/Seaborn visualizations (distributions, daily/weekly trends, category, day of week, events, meals, staff, experience, temp, humidity, correlation). Plain-language findings; separate facts from hypotheses.* |
+| **Phase 3: FastAPI Backend**<br>*(Day 2 Morning — 1 Jan)* | **`feature/rag-and-predict-api`**<br>• `backend/app/routers/{predict,rag}.py`<br>• `backend/app/services/{ml_service,rag_service}.py`<br>*Prediction endpoint (clipped `>= 0` + raw warning) and LangChain + FAISS + Gemini RAG endpoint with citations, insufficient-evidence handling, disclaimer, and analytics tool calls for exact numbers.* | **`feature/core-api`**<br>• `backend/app/main.py`<br>• `backend/app/config.py`<br>• `backend/app/routers/{health,summary,data,eda,report}.py`<br>• `backend/app/services/{analytics,report_service}.py`<br>*FastAPI shell, CORS, `/health`, KPI summary, live filters, searchable/sortable/paginated table, EDA payloads, downloadable waste-reduction report (CSV/MD).* |
+| **Phase 4: React Dashboard**<br>*(Day 2 Afternoon — 1 Jan)* | **`feature/frontend-core`**<br>• `frontend/package.json`, `vite.config.js`, `index.html`<br>• `frontend/src/api/client.js`<br>• `frontend/src/components/*`<br>• `frontend/src/pages/{Overview,ExploreData,EdaInsights}.jsx`<br>*App shell, nav, KPI cards, live filters, daily/weekly trends, category comparisons, searchable/sortable table. No hardcoded data.* | **`feature/frontend-ai-ml`**<br>• `frontend/src/pages/{Predictions,AiAssistant,AboutMethodology}.jsx`<br>*Prediction form (only model inputs!), AI Assistant chat with source citations & disclaimers, About & Methodology page, clear **Measured / Estimated / Recommendation** badges.* |
+| **Phase 5: Tests, Deploy & Docs**<br>*(Day 3 — 2 Jan)* | **`docs/report-and-tests`**<br>• `docs/project_report.md`<br>• `backend/tests/test_pipeline.py`<br>• `backend/tests/test_rag_predict.py`<br>*Concise project report + pytest tests for cleaning, ML artifact, prediction clipping, and RAG retrieval/guardrails.* | **`chore/docker-and-deploy`**<br>• `backend/Dockerfile`, `docker-compose.yml`<br>• `backend/tests/test_api.py`<br>• `README.md`, `docs/screenshots/*.png`<br>*Docker packaging, core API pytest tests, Render Web Service + Static Site deploy, live screenshots, final README with setup, API docs, results & live links.* |
+
+### Summary of Balance
+- **Partner A:** Data Cleaning → ML Pipeline → Predict & RAG API → Frontend Core (Overview/Explore/EDA) → Report & ML/RAG Tests.
+- **Partner B:** RAG Knowledge & FAISS → EDA Notebook (10+ charts) → Core FastAPI (Summary/Data/EDA/Report) → Frontend AI/ML (Predictions/Assistant/About) → Docker, Render Deploy, README & Core API Tests.
+- **Shared Final Items (Both):** Cross-review each other's PRs before merging to `main`, confirm no secrets committed, publish **individual** LinkedIn posts, deliver **individual** final presentations.
+
+---
+
+## 2. Dataset Placement Instructions (Before Phase 1 Starts)
 
 Download the competition files from Kaggle ([Messy Food Waste Prediction Dataset](https://www.kaggle.com/competitions/messy-food-waste-prediction-dataset)) and place them here:
 
@@ -57,7 +41,7 @@ IDS Project/
         └── sample_submission.csv   # if included in the download
 ```
 
-> **Note:** Check the Kaggle competition rules/license before committing `data/raw/` or `data/processed/`. Right now `data/raw/` is **gitignored** in `.gitignore` so raw competition files are never pushed accidentally.
+> **Note:** Check Kaggle competition rules/license before committing `data/raw/` or `data/processed/`. Currently `data/raw/` is **gitignored** in `.gitignore`.
 
 ---
 
@@ -65,53 +49,72 @@ IDS Project/
 
 ```text
 IDS Project/
-├── .env                          # LOCAL ONLY — never commit (already gitignored)
+├── .env                          # LOCAL ONLY — never commit (gitignored)
 ├── .env.example                  # Committed template
 ├── .gitignore
 ├── PLAN.md                       # This shared coordination file
-├── README.md                     # Maintained by Track B (results updated by Track A)
-├── docker-compose.yml            # Track B
+├── README.md                     # Partner B (results updated with Partner A)
+├── docker-compose.yml            # Partner B
 ├── data/
-│   ├── raw/                      # Gitignored (user downloads from Kaggle)
+│   ├── raw/                      # Gitignored (download from Kaggle)
 │   └── processed/
-│       └── cleaned_food_waste.csv # Track A output -> Track B input
+│       └── cleaned_food_waste.csv # Partner A -> consumed by both
 ├── notebooks/
-│   ├── 01_data_cleaning.ipynb    # Track A
-│   └── 02_eda_and_insights.ipynb # Track A
-├── knowledge_base/               # Track A (curated food safety/storage/waste docs + data dictionary)
+│   ├── 01_data_cleaning.ipynb    # Partner A
+│   └── 02_eda_and_insights.ipynb # Partner B
+├── knowledge_base/               # Partner B (curated docs; includes Partner A's data dictionary)
 ├── docs/
-│   ├── cleaning_log.md           # Track A
-│   ├── data_dictionary.md        # Track A
-│   ├── project_report.md         # Track A
-│   ├── eda_charts/               # Track A (PNGs exported from notebook)
-│   └── screenshots/              # Track B (live dashboard screenshots)
+│   ├── cleaning_log.md           # Partner A
+│   ├── data_dictionary.md        # Partner A
+│   ├── project_report.md         # Partner A
+│   ├── eda_charts/               # Partner B (PNGs from notebook)
+│   └── screenshots/              # Partner B (live app screenshots)
 ├── backend/
-│   ├── Dockerfile                # Track B
-│   ├── requirements.txt          # Shared contract (pinned versions)
+│   ├── Dockerfile                # Partner B
+│   ├── requirements.txt          # Partner B (shared pinned versions)
 │   ├── scripts/
-│   │   ├── clean_data.py         # Track A
-│   │   ├── train_model.py        # Track A
-│   │   └── build_faiss.py        # Track A
-│   ├── artifacts/                # Track A outputs -> Track B inputs
-│   │   ├── linear_regression_pipeline.joblib
-│   │   ├── metrics.json
-│   │   ├── model_metadata.json
-│   │   └── faiss_index/
-│   ├── app/                      # Track B
-│   │   ├── main.py
-│   │   ├── config.py
+│   │   ├── clean_data.py         # Partner A
+│   │   ├── train_model.py        # Partner A
+│   │   └── build_faiss.py        # Partner B
+│   ├── artifacts/
+│   │   ├── linear_regression_pipeline.joblib  # Partner A
+│   │   ├── metrics.json                       # Partner A
+│   │   ├── model_metadata.json                # Partner A
+│   │   └── faiss_index/                       # Partner B
+│   ├── app/
+│   │   ├── main.py               # Partner B (includes routers from both)
+│   │   ├── config.py             # Partner B
 │   │   ├── routers/
+│   │   │   ├── health.py         # Partner B
+│   │   │   ├── summary.py        # Partner B
+│   │   │   ├── data.py           # Partner B
+│   │   │   ├── eda.py            # Partner B
+│   │   │   ├── report.py         # Partner B
+│   │   │   ├── predict.py        # Partner A
+│   │   │   └── rag.py            # Partner A
 │   │   └── services/
+│   │       ├── analytics.py      # Partner B (also imported by rag_service.py!)
+│   │       ├── report_service.py # Partner B
+│   │       ├── ml_service.py     # Partner A
+│   │       └── rag_service.py    # Partner A
 │   └── tests/
-│       ├── test_pipeline.py      # Track A
-│       └── test_api.py           # Track B
-└── frontend/                     # Track B
-    ├── package.json
-    ├── vite.config.js
+│       ├── test_pipeline.py      # Partner A
+│       ├── test_rag_predict.py   # Partner A
+│       └── test_api.py           # Partner B
+└── frontend/
+    ├── package.json              # Partner A
+    ├── vite.config.js            # Partner A
+    ├── index.html                # Partner A
     └── src/
-        ├── api/client.js
-        ├── components/
+        ├── api/client.js         # Partner A
+        ├── components/           # Partner A
         └── pages/
+            ├── Overview.jsx          # Partner A
+            ├── ExploreData.jsx       # Partner A
+            ├── EdaInsights.jsx       # Partner A
+            ├── Predictions.jsx       # Partner B
+            ├── AiAssistant.jsx       # Partner B
+            └── AboutMethodology.jsx  # Partner B
 ```
 
 ---
@@ -125,7 +128,7 @@ Backend only (NEVER in React):
 - `GEMINI_EMBEDDING_MODEL` — `gemini-embedding-2`
 - `CORS_ORIGINS` — comma-separated origins (e.g. `http://localhost:5173,https://<frontend>.onrender.com`)
 - `MODEL_PATH` — `artifacts/linear_regression_pipeline.joblib`
-- `CLEAN_DATA_PATH` — `../data/processed/cleaned_food_waste.csv` (or bundled path inside Docker `data/processed/cleaned_food_waste.csv`)
+- `CLEAN_DATA_PATH` — `../data/processed/cleaned_food_waste.csv`
 - `FAISS_INDEX_DIR` — `artifacts/faiss_index`
 
 Frontend only (public, NO secrets):
@@ -133,10 +136,10 @@ Frontend only (public, NO secrets):
 
 ### 4.2 ML Artifact Contract (`backend/artifacts/`)
 - `linear_regression_pipeline.joblib` — Scikit-learn `Pipeline` (`ColumnTransformer` + `LinearRegression`) trained **only on training split**.
-- `model_metadata.json` — Must contain:
+- `model_metadata.json` — Contains:
   - `target`: target column name (e.g. `"food_waste_kg"`)
-  - `feature_columns`: exact ordered list of inputs expected by the pipeline (and displayed in the React Prediction Form!)
-  - `categorical_values`: allowed options for dropdowns in React
+  - `feature_columns`: ordered list of inputs expected by the pipeline (and shown in the React Prediction Form)
+  - `categorical_values`: allowed options for dropdowns
   - `numeric_ranges`: min/max/median defaults for numeric inputs
   - `excluded_features`: dict explaining why features like `waste_category` were excluded (leakage notes)
   - `split_strategy`: `"chronological"` or rationale
@@ -146,41 +149,31 @@ Frontend only (public, NO secrets):
 ### 4.3 FAISS Index Contract (`backend/artifacts/faiss_index/`)
 - Built locally with `gemini-embedding-2` and saved via `FAISS.save_local("backend/artifacts/faiss_index")`.
 - Each chunk stores metadata: `{ "source": "<filename>", "title": "<doc title>", "url": "<authoritative URL or local>", "category": "food_safety|food_storage|portion_planning|waste_reduction|data_dictionary" }`.
-- Loaded on Render with `FAISS.load_local(..., embeddings, allow_dangerous_deserialization=True)` (only from our own trusted repo artifact).
+- Loaded with `FAISS.load_local(..., embeddings, allow_dangerous_deserialization=True)` (only from our own trusted repo artifact).
 
 ### 4.4 FastAPI Endpoint Contract
 All endpoints under `/api` (except `/health`):
-- `GET /health` → `{ "status": "ok", "model_loaded": bool, "data_loaded": bool, "faiss_loaded": bool }`
-- `GET /api/summary` (query params: `start_date`, `end_date`, `category`, `day_of_week`, `special_event`) → KPIs (`total_waste_kg`, `avg_waste_kg`, `record_count`, `date_min`, `date_max`, `waste_pct` if calculable) + `label: "measured"`
-- `GET /api/data` (query params: same filters + `search`, `sort_by`, `sort_dir`, `page`, `page_size`) → paginated rows + `total_rows` + `columns`
-- `GET /api/filters` → unique filter options (`categories`, `days`, `special_events`, `date_min`, `date_max`)
-- `GET /api/eda` (query params: same filters) → aggregated chart datasets (`daily_trend`, `weekly_trend`, `by_category`, `by_day_of_week`, `by_special_event`, `correlations`, `notes`)
-- `GET /api/model-info` → contents of `model_metadata.json` + `metrics.json`
-- `POST /api/predict` → body matches `feature_columns`; returns `{ "predicted_waste_kg": float, "raw_prediction_kg": float, "was_clipped": bool, "label": "model_estimate", "disclaimer": "..." }`
-- `GET /api/report/download` (query params: same filters, `format=csv|md`) → downloadable waste-reduction report file
-- `POST /api/assistant` → body `{ "question": string }`; returns `{ "answer": string, "sources": [{title, source, url, snippet}], "used_analytics_tool": bool, "insufficient_evidence": bool, "disclaimer": "Not food-safety certification." }`
+- `GET /health` *(B)* → `{ "status": "ok", "model_loaded": bool, "data_loaded": bool, "faiss_loaded": bool }`
+- `GET /api/summary` *(B)* (filters: `start_date`, `end_date`, `category`, `day_of_week`, `special_event`) → KPIs (`total_waste_kg`, `avg_waste_kg`, `record_count`, `date_min`, `date_max`, `waste_pct` if calculable) + `label: "measured"`
+- `GET /api/data` *(B)* (same filters + `search`, `sort_by`, `sort_dir`, `page`, `page_size`) → paginated rows + `total_rows` + `columns`
+- `GET /api/filters` *(B)* → unique filter options (`categories`, `days`, `special_events`, `date_min`, `date_max`)
+- `GET /api/eda` *(B)* (same filters) → aggregated chart datasets (`daily_trend`, `weekly_trend`, `by_category`, `by_day_of_week`, `by_special_event`, `correlations`, `notes`)
+- `GET /api/report/download` *(B)* (same filters, `format=csv|md`) → downloadable waste-reduction report file
+- `GET /api/model-info` *(A)* → contents of `model_metadata.json` + `metrics.json`
+- `POST /api/predict` *(A)* → body matches `feature_columns`; returns `{ "predicted_waste_kg": float, "raw_prediction_kg": float, "was_clipped": bool, "label": "model_estimate", "disclaimer": "..." }`
+- `POST /api/assistant` *(A)* → body `{ "question": string }`; returns `{ "answer": string, "sources": [{title, source, url, snippet}], "used_analytics_tool": bool, "insufficient_evidence": bool, "disclaimer": "Not food-safety certification." }`
 
 ---
 
-## 5. GitHub Branch & Pull Request Order
+## 5. GitHub Merge Order (Synchronized Checkpoints)
 
-1. **Partner A:** Push initial commit on `main` (`.gitignore`, `.env.example`, `PLAN.md`), invite Partner B as collaborator, create GitHub Issues for each branch above.
-2. **Track A Day 1 (31 Dec):**
-   - PR 1: `feature/data-cleaning` → `main` *(unblocks Track B real data schema!)*
-   - PR 2: `feature/eda-analysis` → `main`
-   - PR 3: `feature/ml-pipeline` → `main` *(unblocks Track B real prediction endpoint!)*
-3. **Track B Day 1–2 (31 Dec → 1 Jan):**
-   - PR 4: `feature/backend-api` → `main` *(can scaffold against contract while Track A runs PR 1–3, then test with real files)*
-   - PR 5: `feature/frontend-core` → `main`
-4. **Day 2 (1 Jan):**
-   - PR 6 (Track A): `feature/rag-knowledge` → `main` *(ships prebuilt FAISS index)*
-   - PR 7 (Track B): `feature/rag-api` → `main`
-   - PR 8 (Track B): `feature/frontend-ai-ml` → `main`
-5. **Day 3 (2 Jan):**
-   - PR 9 (Track A): `docs/project-report` → `main`
-   - PR 10 (Track B): `chore/docker-and-deploy` → `main` *(Render live links + screenshots + final README)*
-   - **Night of 2 Jan:** Smoke-test live Render frontend + backend, publish individual LinkedIn posts, submit.
-6. **Buffer (3 Jan):** Any bug fixes via hotfix PR, individual presentation prep.
+- **Checkpoint 1 (Day 1 Noon):** Merge `feature/data-cleaning` *(A)* + `feature/rag-knowledge` *(B)* → both unblock Phase 2.
+- **Checkpoint 2 (Day 1 Night):** Merge `feature/ml-pipeline` *(A)* + `feature/eda-analysis` *(B)* → all data/ML/EDA/FAISS artifacts live on `main`.
+- **Checkpoint 3 (Day 2 Noon):** Merge `feature/core-api` *(B)* + `feature/rag-and-predict-api` *(A)* → full backend works end-to-end.
+- **Checkpoint 4 (Day 2 Night):** Merge `feature/frontend-core` *(A)* + `feature/frontend-ai-ml` *(B)* → full 6-page dashboard works locally.
+- **Checkpoint 5 (Day 3):** Merge `docs/report-and-tests` *(A)* + `chore/docker-and-deploy` *(B)* → live Render URLs, screenshots, README, report.
+- **Night of 2 Jan:** Smoke-test live Render app, publish individual LinkedIn posts, submit.
+- **Buffer (3 Jan):** Hotfixes if needed + individual presentation prep.
 
 ---
 
@@ -195,4 +188,4 @@ All endpoints under `/api` (except `/health`):
 - [ ] **Render 512 MB RAM / no PyTorch / ~50s cold start / no persistent disk:** Hosted Gemini embeddings + LLM, prebuilt FAISS shipped in repo.
 - [ ] **No API keys in React / no secrets in Git.**
 - [ ] **RAG honesty:** Cite sources, admit insufficient evidence, never guess exact dataset numbers, include food-safety disclaimer.
-- [ ] **Local tools note:** Python `3.14.10`, Node `v26.15.0`, npm `11.21.3`, Git `2.98.0`. Docker is not installed on Partner A's machine (validate container build on Render or Partner B's machine if Docker is installed there).
+- [ ] **Local tools note (Partner A):** Python `3.14.10`, Node `v26.15.0`, npm `11.21.3`, Git `2.98.0`. Docker is not installed on Partner A's machine (validate container build on Render or Partner B's machine if Docker is installed there).
