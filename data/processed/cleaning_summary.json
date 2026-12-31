@@ -1,0 +1,109 @@
+{
+  "raw_rows": 911,
+  "raw_cols": 12,
+  "steps": [
+    {
+      "step": "Deduplicate near-duplicate daily records (keep lowest ID per date)",
+      "exact_duplicates_found": 0,
+      "before_rows": 911,
+      "after_rows": 867,
+      "rows_removed": 44,
+      "dropped_ids_sample": [
+        112,
+        211,
+        329,
+        355,
+        367,
+        414,
+        427,
+        434,
+        445,
+        466
+      ]
+    },
+    {
+      "step": "Standardize waste_category casing (strip + title)",
+      "before_unique": 5,
+      "after_unique": 4,
+      "categories": [
+        "Dairy",
+        "Grains",
+        "Meat",
+        "Vegetables"
+      ]
+    },
+    {
+      "step": "Standardize staff_experience casing & tag missing as 'Unknown' (no leakage)",
+      "before_unique_non_null": 4,
+      "missing_before": 156,
+      "missing_after": 156,
+      "after_unique_including_unknown": 4,
+      "categories": [
+        "Beginner",
+        "Expert",
+        "Intermediate",
+        "Unknown"
+      ]
+    },
+    {
+      "step": "Flag temperature_C sentinel anomalies (<=0 C or >=45 C) and set to NaN",
+      "before_rows": 867,
+      "after_rows": 867,
+      "anomalies_flagged": 21,
+      "low_anomalies": 12,
+      "high_anomalies": 9,
+      "valid_temp_min": 9.78,
+      "valid_temp_max": 35.12,
+      "valid_temp_mean": 22.32
+    },
+    {
+      "step": "Flag high-volume records (meals_served > 500) without deleting",
+      "before_rows": 867,
+      "after_rows": 867,
+      "flagged_count": 22,
+      "all_divisible_by_10": true,
+      "normal_meals_min": 100,
+      "normal_meals_max": 499,
+      "flagged_meals_min": 1070,
+      "flagged_meals_max": 4730,
+      "normal_waste_mean_kg": 40.86,
+      "flagged_waste_mean_kg": 194.11
+    }
+  ],
+  "date_check": {
+    "unparseable_dates": 0,
+    "day_of_week_mismatches": 0,
+    "min_date": "2022-01-01",
+    "max_date": "2024-09-26",
+    "unique_dates_raw": 867,
+    "calendar_days_span": 1000
+  },
+  "bounds_check": {
+    "humidity_out_of_0_100": 0,
+    "kitchen_staff_non_positive": 0,
+    "meals_served_non_positive": 0,
+    "past_waste_negative": 0,
+    "food_waste_negative": 0,
+    "special_event_values": [
+      0,
+      1
+    ]
+  },
+  "clean_rows": 867,
+  "clean_cols": 20,
+  "remaining_nulls": {
+    "temperature_C": 21
+  },
+  "waste_totals": {
+    "total_food_waste_kg": 38793.14,
+    "mean_food_waste_kg": 44.74,
+    "median_food_waste_kg": 41.26,
+    "min_food_waste_kg": 10.82,
+    "max_food_waste_kg": 274.33
+  },
+  "competition_files_check": {
+    "checked": true,
+    "test_matches_train_features": true,
+    "submission_matches_train_target": true
+  }
+}
