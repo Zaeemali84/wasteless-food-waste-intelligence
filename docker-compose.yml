@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: wasteless-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      CLEAN_DATA_PATH: /app/data/processed/cleaned_food_waste.csv
+      MODEL_PATH: /app/artifacts/linear_regression_pipeline.joblib
+      FAISS_INDEX_DIR: /app/artifacts/faiss_index
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    restart: unless-stopped
