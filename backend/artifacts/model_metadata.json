@@ -1,0 +1,117 @@
+{
+  "model_name": "Scikit-learn LinearRegression Pipeline",
+  "trained_at_utc": "2026-12-31T06:48:30.939839+00:00",
+  "target": "food_waste_kg",
+  "feature_columns": [
+    "meals_served",
+    "kitchen_staff",
+    "temperature_C",
+    "humidity_percent",
+    "day_of_week",
+    "special_event",
+    "past_waste_kg",
+    "staff_experience"
+  ],
+  "numeric_features": [
+    "meals_served",
+    "kitchen_staff",
+    "temperature_C",
+    "humidity_percent",
+    "day_of_week",
+    "special_event",
+    "past_waste_kg"
+  ],
+  "categorical_features": [
+    "staff_experience"
+  ],
+  "categorical_values": {
+    "staff_experience": [
+      "Beginner",
+      "Expert",
+      "Intermediate",
+      "Unknown"
+    ]
+  },
+  "numeric_ranges": {
+    "meals_served": {
+      "min": 100,
+      "max": 4730,
+      "median": 305,
+      "step": 1,
+      "dtype": "int"
+    },
+    "kitchen_staff": {
+      "min": 5,
+      "max": 19,
+      "median": 12,
+      "step": 1,
+      "dtype": "int"
+    },
+    "temperature_C": {
+      "min": 9.78,
+      "max": 35.12,
+      "median": 22.39,
+      "step": 0.1,
+      "dtype": "float"
+    },
+    "humidity_percent": {
+      "min": 30.13,
+      "max": 89.98,
+      "median": 61.8,
+      "step": 0.1,
+      "dtype": "float"
+    },
+    "day_of_week": {
+      "min": 0,
+      "max": 6,
+      "median": 3,
+      "step": 1,
+      "dtype": "int"
+    },
+    "special_event": {
+      "min": 0,
+      "max": 1,
+      "median": 0,
+      "step": 1,
+      "dtype": "int"
+    },
+    "past_waste_kg": {
+      "min": 5.01,
+      "max": 49.8,
+      "median": 27.01,
+      "step": 0.1,
+      "dtype": "float"
+    }
+  },
+  "excluded_features": {
+    "waste_category": "Excluded (potential target leakage): the category of leftover waste is typically known only after service/waste occurs, not at pre-service prediction time.",
+    "waste_per_meal_kg": "Excluded (direct target leakage): computed directly as food_waste_kg / meals_served.",
+    "ID": "Excluded (arbitrary row identifier).",
+    "date": "Used strictly as the chronological split key, not as a raw string feature.",
+    "day_name": "Redundant with numeric day_of_week (0=Mon..6=Sun).",
+    "year_month": "High-cardinality calendar grouping used for EDA trends only.",
+    "week_start": "Calendar grouping used for weekly EDA trends only.",
+    "temperature_C_raw": "Preserved audit copy containing sentinel spikes (-10 C, 60 C).",
+    "is_temp_anomaly": "Data-quality audit flag; sentinel temperatures are imputed inside the pipeline.",
+    "is_high_volume_outlier": "Data-quality flag (meals_served > 500); excluded as a feature so the model does not rely on synthetic flagging, and used strictly for post-hoc sensitivity error analysis.",
+    "staff_experience_was_missing": "Audit indicator for originally missing staff_experience values."
+  },
+  "feature_assumptions": {
+    "meals_served": "Assumed to represent planned/expected meals known before service begins. If actual served meals are only recorded post-service, replace with a pre-service forecast.",
+    "past_waste_kg": "Assumed to represent previously recorded waste from a prior service period, already available before making today's prediction.",
+    "temperature_C": "21 sentinel anomalies (<= 0 C or >= 45 C) were set to NaN during cleaning and are median-imputed inside the Scikit-learn pipeline using TRAINING data only."
+  },
+  "split_strategy": "chronological_80_20",
+  "train_size": 693,
+  "test_size": 174,
+  "train_date_range": [
+    "2022-01-01",
+    "2024-03-10"
+  ],
+  "test_date_range": [
+    "2024-03-11",
+    "2024-09-26"
+  ],
+  "clip_negative_predictions": true,
+  "disclaimer": "Model estimate only \u2014 not a live operational forecast. Built from historical records (2022-01-01 to 2024-09-26) using Linear Regression; predictions are clipped to >= 0 kg because negative food waste is impossible."
+}

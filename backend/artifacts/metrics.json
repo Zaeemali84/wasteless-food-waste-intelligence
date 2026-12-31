@@ -1,0 +1,1548 @@
+{
+  "target": "food_waste_kg",
+  "split_strategy": "chronological_80_20",
+  "train_size": 693,
+  "test_size": 174,
+  "train_date_range": [
+    "2022-01-01",
+    "2024-03-10"
+  ],
+  "test_date_range": [
+    "2024-03-11",
+    "2024-09-26"
+  ],
+  "baseline": {
+    "strategy": "train_mean",
+    "value_kg": 44.9427,
+    "mae": 13.8028,
+    "rmse": 26.0874,
+    "r2": -0.0014
+  },
+  "baseline_median": {
+    "strategy": "train_median",
+    "value_kg": 41.7555,
+    "mae": 12.9774,
+    "rmse": 26.1612,
+    "r2": -0.0071
+  },
+  "linear_regression_raw": {
+    "mae": 4.8277,
+    "rmse": 7.5093,
+    "r2": 0.917
+  },
+  "linear_regression_clipped": {
+    "mae": 4.8277,
+    "rmse": 7.5093,
+    "r2": 0.917
+  },
+  "negative_prediction_count_test": 0,
+  "actual_vs_predicted_sample": [
+    {
+      "date": "2024-03-11",
+      "actual": 29.676,
+      "predicted": 38.117,
+      "predicted_raw": 38.117,
+      "residual": -8.441,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-12",
+      "actual": 38.846,
+      "predicted": 41.433,
+      "predicted_raw": 41.433,
+      "residual": -2.587,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-13",
+      "actual": 30.723,
+      "predicted": 36.179,
+      "predicted_raw": 36.179,
+      "residual": -5.456,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-14",
+      "actual": 35.346,
+      "predicted": 39.787,
+      "predicted_raw": 39.787,
+      "residual": -4.441,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-15",
+      "actual": 50.2,
+      "predicted": 40.167,
+      "predicted_raw": 40.167,
+      "residual": 10.033,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-16",
+      "actual": 34.751,
+      "predicted": 38.971,
+      "predicted_raw": 38.971,
+      "residual": -4.22,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-17",
+      "actual": 27.551,
+      "predicted": 26.916,
+      "predicted_raw": 26.916,
+      "residual": 0.635,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-18",
+      "actual": 49.181,
+      "predicted": 46.271,
+      "predicted_raw": 46.271,
+      "residual": 2.91,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-19",
+      "actual": 43.308,
+      "predicted": 46.067,
+      "predicted_raw": 46.067,
+      "residual": -2.759,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-20",
+      "actual": 42.138,
+      "predicted": 49.34,
+      "predicted_raw": 49.34,
+      "residual": -7.202,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-21",
+      "actual": 42.448,
+      "predicted": 47.314,
+      "predicted_raw": 47.314,
+      "residual": -4.866,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-23",
+      "actual": 58.306,
+      "predicted": 63.486,
+      "predicted_raw": 63.486,
+      "residual": -5.18,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-24",
+      "actual": 44.409,
+      "predicted": 49.556,
+      "predicted_raw": 49.556,
+      "residual": -5.147,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-25",
+      "actual": 52.339,
+      "predicted": 51.706,
+      "predicted_raw": 51.706,
+      "residual": 0.633,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-26",
+      "actual": 43.853,
+      "predicted": 49.913,
+      "predicted_raw": 49.913,
+      "residual": -6.06,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-27",
+      "actual": 52.834,
+      "predicted": 39.348,
+      "predicted_raw": 39.348,
+      "residual": 13.485,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-28",
+      "actual": 30.467,
+      "predicted": 35.735,
+      "predicted_raw": 35.735,
+      "residual": -5.268,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-29",
+      "actual": 41.302,
+      "predicted": 31.917,
+      "predicted_raw": 31.917,
+      "residual": 9.385,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-30",
+      "actual": 41.259,
+      "predicted": 33.233,
+      "predicted_raw": 33.233,
+      "residual": 8.026,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-03-31",
+      "actual": 168.869,
+      "predicted": 222.385,
+      "predicted_raw": 222.385,
+      "residual": -53.516,
+      "is_high_volume_outlier": 1
+    },
+    {
+      "date": "2024-04-02",
+      "actual": 29.024,
+      "predicted": 33.442,
+      "predicted_raw": 33.442,
+      "residual": -4.418,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-04",
+      "actual": 28.177,
+      "predicted": 28.442,
+      "predicted_raw": 28.442,
+      "residual": -0.265,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-05",
+      "actual": 55.851,
+      "predicted": 56.79,
+      "predicted_raw": 56.79,
+      "residual": -0.939,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-06",
+      "actual": 46.621,
+      "predicted": 56.587,
+      "predicted_raw": 56.587,
+      "residual": -9.965,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-08",
+      "actual": 31.264,
+      "predicted": 33.796,
+      "predicted_raw": 33.796,
+      "residual": -2.532,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-09",
+      "actual": 44.811,
+      "predicted": 43.841,
+      "predicted_raw": 43.841,
+      "residual": 0.97,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-10",
+      "actual": 52.159,
+      "predicted": 54.262,
+      "predicted_raw": 54.262,
+      "residual": -2.102,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-11",
+      "actual": 30.492,
+      "predicted": 30.645,
+      "predicted_raw": 30.645,
+      "residual": -0.153,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-12",
+      "actual": 175.507,
+      "predicted": 145.048,
+      "predicted_raw": 145.048,
+      "residual": 30.459,
+      "is_high_volume_outlier": 1
+    },
+    {
+      "date": "2024-04-14",
+      "actual": 36.368,
+      "predicted": 32.444,
+      "predicted_raw": 32.444,
+      "residual": 3.923,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-15",
+      "actual": 54.101,
+      "predicted": 54.101,
+      "predicted_raw": 54.101,
+      "residual": -0.0,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-16",
+      "actual": 25.529,
+      "predicted": 23.296,
+      "predicted_raw": 23.296,
+      "residual": 2.233,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-19",
+      "actual": 41.869,
+      "predicted": 40.807,
+      "predicted_raw": 40.807,
+      "residual": 1.061,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-20",
+      "actual": 32.08,
+      "predicted": 36.838,
+      "predicted_raw": 36.838,
+      "residual": -4.758,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-21",
+      "actual": 37.511,
+      "predicted": 39.043,
+      "predicted_raw": 39.043,
+      "residual": -1.532,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-23",
+      "actual": 45.617,
+      "predicted": 49.153,
+      "predicted_raw": 49.153,
+      "residual": -3.537,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-24",
+      "actual": 44.065,
+      "predicted": 41.41,
+      "predicted_raw": 41.41,
+      "residual": 2.656,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-25",
+      "actual": 41.147,
+      "predicted": 46.73,
+      "predicted_raw": 46.73,
+      "residual": -5.584,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-26",
+      "actual": 22.703,
+      "predicted": 19.13,
+      "predicted_raw": 19.13,
+      "residual": 3.573,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-27",
+      "actual": 29.54,
+      "predicted": 29.904,
+      "predicted_raw": 29.904,
+      "residual": -0.364,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-28",
+      "actual": 46.057,
+      "predicted": 41.262,
+      "predicted_raw": 41.262,
+      "residual": 4.795,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-29",
+      "actual": 30.755,
+      "predicted": 37.02,
+      "predicted_raw": 37.02,
+      "residual": -6.265,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-04-30",
+      "actual": 48.304,
+      "predicted": 51.821,
+      "predicted_raw": 51.821,
+      "residual": -3.517,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-01",
+      "actual": 36.075,
+      "predicted": 42.205,
+      "predicted_raw": 42.205,
+      "residual": -6.13,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-02",
+      "actual": 60.04,
+      "predicted": 52.537,
+      "predicted_raw": 52.537,
+      "residual": 7.503,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-03",
+      "actual": 44.478,
+      "predicted": 37.456,
+      "predicted_raw": 37.456,
+      "residual": 7.022,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-04",
+      "actual": 29.133,
+      "predicted": 36.401,
+      "predicted_raw": 36.401,
+      "residual": -7.268,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-05",
+      "actual": 46.597,
+      "predicted": 49.203,
+      "predicted_raw": 49.203,
+      "residual": -2.606,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-06",
+      "actual": 38.314,
+      "predicted": 35.553,
+      "predicted_raw": 35.553,
+      "residual": 2.761,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-07",
+      "actual": 52.083,
+      "predicted": 51.921,
+      "predicted_raw": 51.921,
+      "residual": 0.162,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-08",
+      "actual": 62.424,
+      "predicted": 63.867,
+      "predicted_raw": 63.867,
+      "residual": -1.442,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-09",
+      "actual": 49.194,
+      "predicted": 50.586,
+      "predicted_raw": 50.586,
+      "residual": -1.392,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-10",
+      "actual": 57.066,
+      "predicted": 54.14,
+      "predicted_raw": 54.14,
+      "residual": 2.927,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-11",
+      "actual": 54.423,
+      "predicted": 52.802,
+      "predicted_raw": 52.802,
+      "residual": 1.62,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-12",
+      "actual": 29.372,
+      "predicted": 29.498,
+      "predicted_raw": 29.498,
+      "residual": -0.126,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-13",
+      "actual": 29.777,
+      "predicted": 34.825,
+      "predicted_raw": 34.825,
+      "residual": -5.048,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-14",
+      "actual": 40.633,
+      "predicted": 51.659,
+      "predicted_raw": 51.659,
+      "residual": -11.026,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-15",
+      "actual": 32.575,
+      "predicted": 33.191,
+      "predicted_raw": 33.191,
+      "residual": -0.616,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-16",
+      "actual": 21.509,
+      "predicted": 30.307,
+      "predicted_raw": 30.307,
+      "residual": -8.798,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-17",
+      "actual": 49.707,
+      "predicted": 46.928,
+      "predicted_raw": 46.928,
+      "residual": 2.779,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-19",
+      "actual": 34.47,
+      "predicted": 22.097,
+      "predicted_raw": 22.097,
+      "residual": 12.373,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-21",
+      "actual": 42.887,
+      "predicted": 43.995,
+      "predicted_raw": 43.995,
+      "residual": -1.108,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-22",
+      "actual": 40.292,
+      "predicted": 48.232,
+      "predicted_raw": 48.232,
+      "residual": -7.94,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-23",
+      "actual": 25.961,
+      "predicted": 30.65,
+      "predicted_raw": 30.65,
+      "residual": -4.689,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-24",
+      "actual": 40.609,
+      "predicted": 35.298,
+      "predicted_raw": 35.298,
+      "residual": 5.311,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-25",
+      "actual": 50.279,
+      "predicted": 53.225,
+      "predicted_raw": 53.225,
+      "residual": -2.946,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-26",
+      "actual": 65.426,
+      "predicted": 52.319,
+      "predicted_raw": 52.319,
+      "residual": 13.107,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-27",
+      "actual": 43.79,
+      "predicted": 45.171,
+      "predicted_raw": 45.171,
+      "residual": -1.381,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-28",
+      "actual": 49.662,
+      "predicted": 52.181,
+      "predicted_raw": 52.181,
+      "residual": -2.52,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-29",
+      "actual": 28.112,
+      "predicted": 33.836,
+      "predicted_raw": 33.836,
+      "residual": -5.724,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-30",
+      "actual": 42.269,
+      "predicted": 35.858,
+      "predicted_raw": 35.858,
+      "residual": 6.411,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-05-31",
+      "actual": 46.161,
+      "predicted": 52.401,
+      "predicted_raw": 52.401,
+      "residual": -6.24,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-01",
+      "actual": 50.64,
+      "predicted": 47.19,
+      "predicted_raw": 47.19,
+      "residual": 3.45,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-02",
+      "actual": 43.314,
+      "predicted": 35.955,
+      "predicted_raw": 35.955,
+      "residual": 7.358,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-03",
+      "actual": 38.216,
+      "predicted": 38.463,
+      "predicted_raw": 38.463,
+      "residual": -0.247,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-04",
+      "actual": 41.233,
+      "predicted": 31.829,
+      "predicted_raw": 31.829,
+      "residual": 9.404,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-05",
+      "actual": 21.418,
+      "predicted": 23.92,
+      "predicted_raw": 23.92,
+      "residual": -2.502,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-07",
+      "actual": 22.877,
+      "predicted": 27.708,
+      "predicted_raw": 27.708,
+      "residual": -4.832,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-08",
+      "actual": 28.132,
+      "predicted": 23.741,
+      "predicted_raw": 23.741,
+      "residual": 4.39,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-09",
+      "actual": 39.126,
+      "predicted": 39.751,
+      "predicted_raw": 39.751,
+      "residual": -0.625,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-10",
+      "actual": 40.682,
+      "predicted": 45.783,
+      "predicted_raw": 45.783,
+      "residual": -5.101,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-11",
+      "actual": 30.538,
+      "predicted": 38.526,
+      "predicted_raw": 38.526,
+      "residual": -7.988,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-12",
+      "actual": 53.8,
+      "predicted": 56.289,
+      "predicted_raw": 56.289,
+      "residual": -2.489,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-13",
+      "actual": 31.85,
+      "predicted": 33.434,
+      "predicted_raw": 33.434,
+      "residual": -1.584,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-14",
+      "actual": 205.023,
+      "predicted": 171.738,
+      "predicted_raw": 171.738,
+      "residual": 33.286,
+      "is_high_volume_outlier": 1
+    },
+    {
+      "date": "2024-06-15",
+      "actual": 55.862,
+      "predicted": 54.75,
+      "predicted_raw": 54.75,
+      "residual": 1.112,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-16",
+      "actual": 49.347,
+      "predicted": 54.201,
+      "predicted_raw": 54.201,
+      "residual": -4.854,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-17",
+      "actual": 64.146,
+      "predicted": 59.202,
+      "predicted_raw": 59.202,
+      "residual": 4.944,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-18",
+      "actual": 23.752,
+      "predicted": 25.142,
+      "predicted_raw": 25.142,
+      "residual": -1.39,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-19",
+      "actual": 20.075,
+      "predicted": 17.012,
+      "predicted_raw": 17.012,
+      "residual": 3.063,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-20",
+      "actual": 53.181,
+      "predicted": 54.417,
+      "predicted_raw": 54.417,
+      "residual": -1.236,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-21",
+      "actual": 26.745,
+      "predicted": 25.812,
+      "predicted_raw": 25.812,
+      "residual": 0.933,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-22",
+      "actual": 36.337,
+      "predicted": 35.508,
+      "predicted_raw": 35.508,
+      "residual": 0.83,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-23",
+      "actual": 35.837,
+      "predicted": 42.284,
+      "predicted_raw": 42.284,
+      "residual": -6.447,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-24",
+      "actual": 50.091,
+      "predicted": 55.02,
+      "predicted_raw": 55.02,
+      "residual": -4.93,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-25",
+      "actual": 34.456,
+      "predicted": 42.439,
+      "predicted_raw": 42.439,
+      "residual": -7.983,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-26",
+      "actual": 33.296,
+      "predicted": 34.619,
+      "predicted_raw": 34.619,
+      "residual": -1.322,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-27",
+      "actual": 55.977,
+      "predicted": 60.507,
+      "predicted_raw": 60.507,
+      "residual": -4.531,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-29",
+      "actual": 29.429,
+      "predicted": 28.791,
+      "predicted_raw": 28.791,
+      "residual": 0.639,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-06-30",
+      "actual": 41.596,
+      "predicted": 43.669,
+      "predicted_raw": 43.669,
+      "residual": -2.073,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-01",
+      "actual": 29.9,
+      "predicted": 28.175,
+      "predicted_raw": 28.175,
+      "residual": 1.725,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-02",
+      "actual": 52.712,
+      "predicted": 53.74,
+      "predicted_raw": 53.74,
+      "residual": -1.029,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-04",
+      "actual": 43.037,
+      "predicted": 41.832,
+      "predicted_raw": 41.832,
+      "residual": 1.206,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-06",
+      "actual": 20.901,
+      "predicted": 22.954,
+      "predicted_raw": 22.954,
+      "residual": -2.053,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-07",
+      "actual": 44.275,
+      "predicted": 46.355,
+      "predicted_raw": 46.355,
+      "residual": -2.081,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-08",
+      "actual": 54.246,
+      "predicted": 50.505,
+      "predicted_raw": 50.505,
+      "residual": 3.741,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-09",
+      "actual": 54.598,
+      "predicted": 60.74,
+      "predicted_raw": 60.74,
+      "residual": -6.142,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-10",
+      "actual": 59.008,
+      "predicted": 58.814,
+      "predicted_raw": 58.814,
+      "residual": 0.194,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-11",
+      "actual": 32.778,
+      "predicted": 40.282,
+      "predicted_raw": 40.282,
+      "residual": -7.505,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-13",
+      "actual": 35.601,
+      "predicted": 36.615,
+      "predicted_raw": 36.615,
+      "residual": -1.013,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-15",
+      "actual": 45.345,
+      "predicted": 50.397,
+      "predicted_raw": 50.397,
+      "residual": -5.052,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-16",
+      "actual": 32.162,
+      "predicted": 29.355,
+      "predicted_raw": 29.355,
+      "residual": 2.808,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-17",
+      "actual": 53.345,
+      "predicted": 54.203,
+      "predicted_raw": 54.203,
+      "residual": -0.858,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-18",
+      "actual": 30.968,
+      "predicted": 29.671,
+      "predicted_raw": 29.671,
+      "residual": 1.297,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-19",
+      "actual": 35.262,
+      "predicted": 46.077,
+      "predicted_raw": 46.077,
+      "residual": -10.816,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-20",
+      "actual": 47.439,
+      "predicted": 40.817,
+      "predicted_raw": 40.817,
+      "residual": 6.622,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-21",
+      "actual": 40.125,
+      "predicted": 40.91,
+      "predicted_raw": 40.91,
+      "residual": -0.786,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-22",
+      "actual": 31.222,
+      "predicted": 30.549,
+      "predicted_raw": 30.549,
+      "residual": 0.673,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-23",
+      "actual": 43.61,
+      "predicted": 42.033,
+      "predicted_raw": 42.033,
+      "residual": 1.577,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-24",
+      "actual": 38.457,
+      "predicted": 40.771,
+      "predicted_raw": 40.771,
+      "residual": -2.314,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-25",
+      "actual": 59.605,
+      "predicted": 59.943,
+      "predicted_raw": 59.943,
+      "residual": -0.337,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-26",
+      "actual": 21.772,
+      "predicted": 23.828,
+      "predicted_raw": 23.828,
+      "residual": -2.056,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-29",
+      "actual": 36.71,
+      "predicted": 41.375,
+      "predicted_raw": 41.375,
+      "residual": -4.665,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-07-31",
+      "actual": 22.375,
+      "predicted": 28.969,
+      "predicted_raw": 28.969,
+      "residual": -6.595,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-01",
+      "actual": 53.488,
+      "predicted": 51.962,
+      "predicted_raw": 51.962,
+      "residual": 1.526,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-04",
+      "actual": 51.523,
+      "predicted": 44.68,
+      "predicted_raw": 44.68,
+      "residual": 6.842,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-05",
+      "actual": 167.723,
+      "predicted": 180.906,
+      "predicted_raw": 180.906,
+      "residual": -13.183,
+      "is_high_volume_outlier": 1
+    },
+    {
+      "date": "2024-08-06",
+      "actual": 43.316,
+      "predicted": 41.758,
+      "predicted_raw": 41.758,
+      "residual": 1.557,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-07",
+      "actual": 39.176,
+      "predicted": 48.239,
+      "predicted_raw": 48.239,
+      "residual": -9.063,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-08",
+      "actual": 61.472,
+      "predicted": 55.198,
+      "predicted_raw": 55.198,
+      "residual": 6.274,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-09",
+      "actual": 38.962,
+      "predicted": 46.608,
+      "predicted_raw": 46.608,
+      "residual": -7.647,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-10",
+      "actual": 35.178,
+      "predicted": 34.089,
+      "predicted_raw": 34.089,
+      "residual": 1.089,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-11",
+      "actual": 27.432,
+      "predicted": 30.994,
+      "predicted_raw": 30.994,
+      "residual": -3.562,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-12",
+      "actual": 41.92,
+      "predicted": 41.896,
+      "predicted_raw": 41.896,
+      "residual": 0.023,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-13",
+      "actual": 48.367,
+      "predicted": 56.811,
+      "predicted_raw": 56.811,
+      "residual": -8.444,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-14",
+      "actual": 38.641,
+      "predicted": 35.932,
+      "predicted_raw": 35.932,
+      "residual": 2.709,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-15",
+      "actual": 37.536,
+      "predicted": 40.489,
+      "predicted_raw": 40.489,
+      "residual": -2.952,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-16",
+      "actual": 33.179,
+      "predicted": 27.017,
+      "predicted_raw": 27.017,
+      "residual": 6.162,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-17",
+      "actual": 37.233,
+      "predicted": 42.022,
+      "predicted_raw": 42.022,
+      "residual": -4.789,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-18",
+      "actual": 38.051,
+      "predicted": 34.224,
+      "predicted_raw": 34.224,
+      "residual": 3.827,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-19",
+      "actual": 19.108,
+      "predicted": 23.801,
+      "predicted_raw": 23.801,
+      "residual": -4.692,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-20",
+      "actual": 41.176,
+      "predicted": 44.089,
+      "predicted_raw": 44.089,
+      "residual": -2.913,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-21",
+      "actual": 32.535,
+      "predicted": 32.27,
+      "predicted_raw": 32.27,
+      "residual": 0.266,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-23",
+      "actual": 38.243,
+      "predicted": 43.713,
+      "predicted_raw": 43.713,
+      "residual": -5.47,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-24",
+      "actual": 18.317,
+      "predicted": 19.964,
+      "predicted_raw": 19.964,
+      "residual": -1.648,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-25",
+      "actual": 23.811,
+      "predicted": 18.581,
+      "predicted_raw": 18.581,
+      "residual": 5.23,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-27",
+      "actual": 37.26,
+      "predicted": 38.139,
+      "predicted_raw": 38.139,
+      "residual": -0.878,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-28",
+      "actual": 41.135,
+      "predicted": 43.551,
+      "predicted_raw": 43.551,
+      "residual": -2.416,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-29",
+      "actual": 32.882,
+      "predicted": 29.321,
+      "predicted_raw": 29.321,
+      "residual": 3.561,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-30",
+      "actual": 65.846,
+      "predicted": 61.96,
+      "predicted_raw": 61.96,
+      "residual": 3.886,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-08-31",
+      "actual": 48.229,
+      "predicted": 47.291,
+      "predicted_raw": 47.291,
+      "residual": 0.938,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-01",
+      "actual": 38.312,
+      "predicted": 38.895,
+      "predicted_raw": 38.895,
+      "residual": -0.584,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-02",
+      "actual": 34.782,
+      "predicted": 42.77,
+      "predicted_raw": 42.77,
+      "residual": -7.988,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-03",
+      "actual": 30.168,
+      "predicted": 42.173,
+      "predicted_raw": 42.173,
+      "residual": -12.005,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-04",
+      "actual": 36.796,
+      "predicted": 40.316,
+      "predicted_raw": 40.316,
+      "residual": -3.52,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-05",
+      "actual": 21.566,
+      "predicted": 27.881,
+      "predicted_raw": 27.881,
+      "residual": -6.316,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-06",
+      "actual": 37.11,
+      "predicted": 38.455,
+      "predicted_raw": 38.455,
+      "residual": -1.345,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-07",
+      "actual": 67.292,
+      "predicted": 61.37,
+      "predicted_raw": 61.37,
+      "residual": 5.922,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-08",
+      "actual": 39.749,
+      "predicted": 45.63,
+      "predicted_raw": 45.63,
+      "residual": -5.881,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-09",
+      "actual": 18.666,
+      "predicted": 25.789,
+      "predicted_raw": 25.789,
+      "residual": -7.123,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-10",
+      "actual": 53.28,
+      "predicted": 52.471,
+      "predicted_raw": 52.471,
+      "residual": 0.809,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-11",
+      "actual": 35.997,
+      "predicted": 52.759,
+      "predicted_raw": 52.759,
+      "residual": -16.761,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-13",
+      "actual": 57.926,
+      "predicted": 49.395,
+      "predicted_raw": 49.395,
+      "residual": 8.531,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-14",
+      "actual": 19.185,
+      "predicted": 21.227,
+      "predicted_raw": 21.227,
+      "residual": -2.042,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-15",
+      "actual": 27.939,
+      "predicted": 34.876,
+      "predicted_raw": 34.876,
+      "residual": -6.937,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-16",
+      "actual": 36.392,
+      "predicted": 33.971,
+      "predicted_raw": 33.971,
+      "residual": 2.421,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-17",
+      "actual": 32.968,
+      "predicted": 39.204,
+      "predicted_raw": 39.204,
+      "residual": -6.237,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-18",
+      "actual": 62.403,
+      "predicted": 59.951,
+      "predicted_raw": 59.951,
+      "residual": 2.452,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-19",
+      "actual": 185.694,
+      "predicted": 199.214,
+      "predicted_raw": 199.214,
+      "residual": -13.519,
+      "is_high_volume_outlier": 1
+    },
+    {
+      "date": "2024-09-21",
+      "actual": 43.742,
+      "predicted": 39.511,
+      "predicted_raw": 39.511,
+      "residual": 4.23,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-22",
+      "actual": 37.939,
+      "predicted": 36.964,
+      "predicted_raw": 36.964,
+      "residual": 0.975,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-24",
+      "actual": 29.354,
+      "predicted": 22.309,
+      "predicted_raw": 22.309,
+      "residual": 7.046,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-25",
+      "actual": 38.971,
+      "predicted": 38.225,
+      "predicted_raw": 38.225,
+      "residual": 0.746,
+      "is_high_volume_outlier": 0
+    },
+    {
+      "date": "2024-09-26",
+      "actual": 16.806,
+      "predicted": 24.369,
+      "predicted_raw": 24.369,
+      "residual": -7.562,
+      "is_high_volume_outlier": 0
+    }
+  ],
+  "error_summary": {
+    "mean_residual_kg": -1.1147,
+    "median_abs_error_kg": 3.5679,
+    "max_abs_error_kg": 53.5161,
+    "std_residual_kg": 7.4261,
+    "worst_5_predictions": [
+      {
+        "date": "2024-03-31",
+        "actual": 168.869,
+        "predicted": 222.385,
+        "predicted_raw": 222.385,
+        "residual": -53.516,
+        "is_high_volume_outlier": 1
+      },
+      {
+        "date": "2024-06-14",
+        "actual": 205.023,
+        "predicted": 171.738,
+        "predicted_raw": 171.738,
+        "residual": 33.286,
+        "is_high_volume_outlier": 1
+      },
+      {
+        "date": "2024-04-12",
+        "actual": 175.507,
+        "predicted": 145.048,
+        "predicted_raw": 145.048,
+        "residual": 30.459,
+        "is_high_volume_outlier": 1
+      },
+      {
+        "date": "2024-09-11",
+        "actual": 35.997,
+        "predicted": 52.759,
+        "predicted_raw": 52.759,
+        "residual": -16.761,
+        "is_high_volume_outlier": 0
+      },
+      {
+        "date": "2024-09-19",
+        "actual": 185.694,
+        "predicted": 199.214,
+        "predicted_raw": 199.214,
+        "residual": -13.519,
+        "is_high_volume_outlier": 1
+      }
+    ],
+    "volume_sensitivity": {
+      "normal_volume_count": 169,
+      "high_volume_count": 5,
+      "normal_volume_metrics": {
+        "mae": 4.1186,
+        "rmse": 5.1919,
+        "r2": 0.7853
+      },
+      "normal_volume_baseline_mean": {
+        "mae": 10.1987,
+        "rmse": 12.2836,
+        "r2": -0.2016
+      },
+      "high_volume_metrics": {
+        "mae": 28.7926,
+        "rmse": 32.4229,
+        "r2": -4.5224
+      }
+    }
+  },
+  "model_coefficients_standardized": [
+    {
+      "feature": "meals_served",
+      "coefficient": 24.2091
+    },
+    {
+      "feature": "past_waste_kg",
+      "coefficient": 9.1165
+    },
+    {
+      "feature": "special_event",
+      "coefficient": 3.1089
+    },
+    {
+      "feature": "kitchen_staff",
+      "coefficient": 1.7048
+    },
+    {
+      "feature": "temperature_C",
+      "coefficient": 0.6602
+    },
+    {
+      "feature": "staff_experience_Expert",
+      "coefficient": 0.5846
+    },
+    {
+      "feature": "day_of_week",
+      "coefficient": -0.5315
+    },
+    {
+      "feature": "staff_experience_Beginner",
+      "coefficient": -0.3972
+    },
+    {
+      "feature": "staff_experience_Intermediate",
+      "coefficient": -0.3898
+    },
+    {
+      "feature": "staff_experience_Unknown",
+      "coefficient": 0.2024
+    },
+    {
+      "feature": "humidity_percent",
+      "coefficient": 0.0272
+    }
+  ],
+  "intercept": 45.0159,
+  "notes": "Honest evaluation on chronological holdout of cleaned train.csv only. Linear Regression predictions are clipped to >= 0 kg at inference because negative food waste is physically impossible. Check normal vs high-volume sensitivity metrics to see how extreme meals_served (>500) records influence overall RMSE and R2."
+}
