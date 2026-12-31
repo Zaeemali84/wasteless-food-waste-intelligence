@@ -1,0 +1,1 @@
+"""WasteLess FastAPI backend package."""
