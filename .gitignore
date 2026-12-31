@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+kaggle.json
+
+# Raw / Competition Data (check Kaggle competition rules before committing)
+data/raw/
+*.csv.zip
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Course PDF (optional: remove if you want it ignored locally)
+# Semester Project(IDS).pdf
