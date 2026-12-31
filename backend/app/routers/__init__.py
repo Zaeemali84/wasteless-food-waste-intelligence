@@ -1,0 +1,1 @@
+"""WasteLess FastAPI routers package."""
