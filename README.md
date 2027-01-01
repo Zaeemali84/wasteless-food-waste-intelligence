@@ -6,8 +6,8 @@ An end-to-end data science web application that cleans messy cafeteria food-wast
 - **Dataset:** Kaggle [Messy Food Waste Prediction Dataset](https://www.kaggle.com/competitions/messy-food-waste-prediction-dataset)
 - **Project Report:** [docs/project_report.md](docs/project_report.md)
 - **Data Dictionary & Cleaning Log:** [docs/data_dictionary.md](docs/data_dictionary.md) · [docs/cleaning_log.md](docs/cleaning_log.md)
-- **Live Frontend (Render Static Site):** `https://<your-frontend>.onrender.com` *(update after Render deploy)*
-- **Live Backend API (Render Web Service):** `https://<your-backend>.onrender.com/docs` *(update after Render deploy)*
+- **Live Frontend (Vercel):** https://wasteless-food-waste-intelligence.vercel.app
+- **Live Backend API (Railway):** https://wasteless-food-waste-intelligence-production.up.railway.app/docs
 
 ---
 
