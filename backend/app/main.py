@@ -32,9 +32,16 @@ def create_app() -> FastAPI:
         ),
     )
 
+    default_vercel_origins = [
+        "https://wasteless-food-waste-intelligence-git-main-zaeem21.vercel.app",
+        "http://localhost:5173",
+    ]
+    allow_origins = list(dict.fromkeys([*settings.cors_origins, *default_vercel_origins]))
+
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origins,
+        allow_origins=allow_origins,
+        allow_origin_regex=r"https://.*\.vercel\.app",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
