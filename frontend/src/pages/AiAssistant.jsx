@@ -10,6 +10,97 @@ const SUGGESTED_QUESTIONS = [
   'What practical portion-planning strategies reduce cafeteria waste?',
 ]
 
+function renderInline(text) {
+  const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g)
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={i}
+          style={{
+            background: 'rgba(15, 23, 42, 0.08)',
+            padding: '1px 5px',
+            borderRadius: 4,
+            fontSize: '0.84em',
+          }}
+        >
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i}>{part.slice(1, -1)}</em>
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>
+  })
+}
+
+function MarkdownMessage({ text }) {
+  const lines = String(text || '').split('\n')
+  const blocks = []
+  let listItems = []
+  let listType = null
+
+  const flushList = () => {
+    if (!listItems.length) return
+    const Tag = listType === 'ol' ? 'ol' : 'ul'
+    blocks.push(
+      <Tag key={`list-${blocks.length}`} style={{ margin: '6px 0', paddingLeft: 20 }}>
+        {listItems.map((item, idx) => (
+          <li key={idx} style={{ marginBottom: 3 }}>
+            {renderInline(item)}
+          </li>
+        ))}
+      </Tag>
+    )
+    listItems = []
+    listType = null
+  }
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim()
+    if (!line) {
+      flushList()
+      return
+    }
+    if (/^#{1,4}\s+/.test(line)) {
+      flushList()
+      blocks.push(
+        <div
+          key={`h-${idx}`}
+          style={{ fontWeight: 700, fontSize: '0.96rem', margin: '10px 0 4px' }}
+        >
+          {renderInline(line.replace(/^#{1,4}\s+/, ''))}
+        </div>
+      )
+      return
+    }
+    if (/^[-*]\s+/.test(line)) {
+      if (listType !== 'ul') flushList()
+      listType = 'ul'
+      listItems.push(line.replace(/^[-*]\s+/, ''))
+      return
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      if (listType !== 'ol') flushList()
+      listType = 'ol'
+      listItems.push(line.replace(/^\d+\.\s+/, ''))
+      return
+    }
+    flushList()
+    blocks.push(
+      <p key={`p-${idx}`} style={{ margin: '5px 0' }}>
+        {renderInline(line)}
+      </p>
+    )
+  })
+  flushList()
+  return <div>{blocks}</div>
+}
+
 export default function AiAssistant() {
   const [question, setQuestion] = useState('')
   const [messages, setMessages] = useState([])
@@ -140,7 +231,13 @@ export default function AiAssistant() {
                 </div>
               )}
 
-              <div>{msg.text}</div>
+              <div>
+                {msg.role === 'assistant' && !msg.error ? (
+                  <MarkdownMessage text={msg.text} />
+                ) : (
+                  msg.text
+                )}
+              </div>
 
               {msg.sources && msg.sources.length > 0 && (
                 <div
